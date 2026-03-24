@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ReplyMate</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="text-white min-h-screen flex items-center justify-center px-4">
+
+  <div class="w-full max-w-3xl">
+
+    <!-- HEADER -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold mb-2">ReplyMate</h1>
+      <p class="text-gray-400">
+        AI-powered replies that sound like you.
+      </p>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="glass-card p-6">
+
+      <!-- RESPONSE STYLE -->
+      <div class="space-y-6">
+
+        <h2 class="section-title">Your Response Style</h2>
+
+        <!-- POSITIVE -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="label">Positive Reviews</label>
+            <div class="flex gap-2">
+              <button onclick="setExample('positiveStrategy','casual')" class="pill-btn">Casual</button>
+              <button onclick="setExample('positiveStrategy','professional')" class="pill-btn">Professional</button>
+              <button onclick="setExample('positiveStrategy','weird')" class="pill-btn weird">Weird</button>
+            </div>
+          </div>
+
+          <textarea id="positiveStrategy" rows="2" class="textarea"></textarea>
+        </div>
+
+        <!-- MIXED -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="label">Mixed Reviews</label>
+            <div class="flex gap-2">
+              <button onclick="setExample('mixedStrategy','casual')" class="pill-btn">Casual</button>
+              <button onclick="setExample('mixedStrategy','professional')" class="pill-btn">Professional</button>
+              <button onclick="setExample('mixedStrategy','weird')" class="pill-btn weird">Weird</button>
+            </div>
+          </div>
+
+          <textarea id="mixedStrategy" rows="2" class="textarea"></textarea>
+        </div>
+
+        <!-- NEGATIVE -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="label">Negative Reviews</label>
+            <div class="flex gap-2">
+              <button onclick="setExample('negativeStrategy','casual')" class="pill-btn">Casual</button>
+              <button onclick="setExample('negativeStrategy','professional')" class="pill-btn">Professional</button>
+              <button onclick="setExample('negativeStrategy','weird')" class="pill-btn weird">Weird</button>
+            </div>
+          </div>
+
+          <textarea id="negativeStrategy" rows="2" class="textarea"></textarea>
+        </div>
+
+        <!-- REVIEW INPUT -->
+        <div>
+          <label class="label">Customer Review</label>
+          <textarea id="review" rows="5" class="textarea" placeholder="Paste the review here..."></textarea>
+        </div>
+
+        <!-- BUTTON -->
+        <button id="generateBtn" class="main-btn">
+          Generate Reply
+        </button>
+
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading" class="text-center mt-4 hidden text-gray-400">
+      Generating...
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="mt-6 hidden">
+      <div class="glass-card p-6 space-y-4">
+
+        <div class="flex items-center gap-3">
+          <span class="label">Risk level:</span>
+          <span id="riskLevel" class="risk-badge"></span>
+
+          <div class="tooltip">
+            ℹ️
+            <div class="tooltip-box">
+              <strong>Risk Levels</strong><br><br>
+              Low → no issue<br>
+              Medium → some concern<br>
+              High → serious complaint<br><br>
+              Higher risk = respond more carefully.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">Suggested Reply</h2>
+          <textarea id="replyOutput" rows="5" class="textarea" readonly></textarea>
+
+          <button id="copyBtn" class="secondary-btn mt-3">
+            Copy Reply
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div id="error" class="mt-4 hidden text-red-400 text-center"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
